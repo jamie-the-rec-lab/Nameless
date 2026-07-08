@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Backend Engineer at Betika · Candidate Pack</title>
+<meta name="description" content="Everything you need to know about the Backend Engineer role at Betika and what to expect from our interview process." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    /* Betika brand */
+    --slate: #23313d;
+    --slate-deep: #1a242d;
+    --slate-900: #131b21;
+    --green: #8bc53f;
+    --green-bright: #a4d65e;
+    --cream: #f4f6f4;
+    --paper: #ffffff;
+
+    /* text */
+    --on-dark: #e9edeb;
+    --muted-dark: #91a1ab;
+    --on-light: #23313d;
+    --muted-light: #5c6b74;
+
+    /* lines */
+    --line-dark: rgba(255,255,255,0.10);
+    --line-light: rgba(35,49,61,0.12);
+
+    --maxw: 1080px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--slate);
+    color: var(--on-dark);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; line-height: 1.08; letter-spacing: -0.02em; font-weight: 600; }
+
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--green);
+    font-weight: 500;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+
+  section { position: relative; }
+
+  /* ---------- ticker ---------- */
+  .ticker {
+    background: var(--slate-900);
+    border-bottom: 1px solid var(--line-dark);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker__track {
+    display: inline-block;
+    padding: 9px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--muted-dark);
+    animation: scroll-left 34s linear infinite;
+  }
+  .ticker__track span { margin: 0 1.4rem; }
+  .ticker__track b { color: var(--green); font-weight: 500; }
+  @keyframes scroll-left {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ---------- nav ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(26,36,45,0.82);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line-dark);
+  }
+  .nav__inner { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk'; font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; }
+  .brand .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(139,197,63,0.6); animation: pulse 2.4s infinite; }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(139,197,63,0.55); }
+    70% { box-shadow: 0 0 0 7px rgba(139,197,63,0); }
+    100% { box-shadow: 0 0 0 0 rgba(139,197,63,0); }
+  }
+  .nav__links { display: flex; align-items: center; gap: 26px; }
+  .nav__links a { font-size: 0.86rem; color: var(--muted-dark); transition: color 0.2s; }
+  .nav__links a:hover, .nav__links a.active { color: var(--on-dark); }
+  .nav__cta {
+    font-size: 0.84rem; font-weight: 600;
+    padding: 8px 16px; border-radius: 999px;
+    background: var(--green); color: var(--slate-deep);
+    transition: background 0.2s, transform 0.2s;
+  }
+  .nav__cta:hover { background: var(--green-bright); transform: translateY(-1px); }
+  .burger { display: none; background: none; border: 0; color: var(--on-dark); cursor: pointer; padding: 6px; }
+  .burger svg { width: 24px; height: 24px; }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 92px 0 76px; position: relative; }
+  .hero::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(700px 320px at 80% -5%, rgba(139,197,63,0.10), transparent 70%);
+  }
+  .hero__inner { position: relative; z-index: 1; max-width: 760px; }
+  .live-tag { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 22px; }
+  .live-tag .l { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse 2.4s infinite; }
+  .live-tag .eyebrow { color: var(--muted-dark); }
+  .live-tag .eyebrow b { color: var(--green); font-weight: 500; }
+  .hero h1 { font-size: clamp(2.5rem, 6.4vw, 4.4rem); font-weight: 700; margin-bottom: 24px; }
+  .hero h1 .g { color: var(--green); }
+  .hero__sub { font-size: clamp(1.05rem, 2vw, 1.28rem); color: var(--muted-dark); max-width: 620px; margin-bottom: 36px; }
+  .hero__actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    background: var(--green); color: var(--slate-deep); font-weight: 600;
+    padding: 14px 26px; border-radius: 999px; font-size: 0.95rem;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--green-bright); transform: translateY(-2px); }
+  .btn-ghost {
+    color: var(--on-dark); font-weight: 500; padding: 14px 22px; font-size: 0.95rem;
+    border: 1px solid var(--line-dark); border-radius: 999px; transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--green); background: rgba(139,197,63,0.06); }
+
+  /* stat strip */
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    border-top: 1px solid var(--line-dark); margin-top: 64px;
+  }
+  .stat { padding: 26px 24px 26px 0; border-right: 1px solid var(--line-dark); }
+  .stat:last-child { border-right: 0; padding-right: 0; }
+  .stat .num { font-family: 'JetBrains Mono'; font-size: clamp(1.5rem, 3vw, 2.05rem); color: var(--green); font-weight: 500; letter-spacing: -0.02em; }
+  .stat .lab { font-size: 0.78rem; color: var(--muted-dark); margin-top: 6px; letter-spacing: 0.02em; }
+
+  /* ---------- generic section ---------- */
+  .sec { padding: 84px 0; }
+  .sec-head { max-width: 640px; margin-bottom: 48px; }
+  .sec-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); margin: 14px 0 16px; }
+  .sec-head p { color: var(--muted-dark); font-size: 1.05rem; }
+
+  /* light sections */
+  .light { background: var(--cream); color: var(--on-light); }
+  .light .eyebrow { color: #4e7a17; }
+  .light .sec-head p, .light .muted { color: var(--muted-light); }
+
+  /* opportunity cards */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card {
+    background: var(--slate-deep); border: 1px solid var(--line-dark);
+    border-radius: 14px; padding: 28px; transition: transform 0.3s var(--ease), border-color 0.3s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: rgba(139,197,63,0.4); }
+  .card .k { font-family: 'JetBrains Mono'; font-size: 0.74rem; color: var(--green); letter-spacing: 0.06em; }
+  .card h3 { font-size: 1.18rem; margin: 12px 0 10px; }
+  .card p { color: var(--muted-dark); font-size: 0.95rem; }
+
+  /* build list */
+  .build { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 40px; }
+  .build .item { display: flex; gap: 14px; padding: 18px 0; border-top: 1px solid var(--line-dark); }
+  .build .item .mk { color: var(--green); font-family: 'JetBrains Mono'; font-size: 0.9rem; flex-shrink: 0; padding-top: 2px; }
+  .build .item p { font-size: 0.98rem; }
+  .build .item p b { font-weight: 600; color: var(--on-dark); font-family: 'Space Grotesk'; letter-spacing: -0.01em; }
+
+  /* team */
+  .team-flex { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: start; }
+  .values { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .chip { font-family: 'JetBrains Mono'; font-size: 0.78rem; padding: 7px 14px; border: 1px solid var(--line-dark); border-radius: 999px; color: var(--muted-dark); }
+  .chip.on { color: var(--green); border-color: rgba(139,197,63,0.4); }
+  .team-flex p { color: var(--muted-dark); margin-bottom: 16px; }
+
+  /* ---------- process (light) ---------- */
+  .track { position: relative; }
+  .stage {
+    display: grid; grid-template-columns: 92px 1fr; gap: 8px;
+    padding: 34px 0; border-top: 1px solid var(--line-light);
+  }
+  .stage:last-child { border-bottom: 1px solid var(--line-light); }
+  .stage__no { font-family: 'JetBrains Mono'; font-size: 0.95rem; color: #4e7a17; font-weight: 500; }
+  .stage__no .t { display: block; font-size: 0.72rem; color: var(--muted-light); margin-top: 8px; font-weight: 400; letter-spacing: 0.04em; }
+  .stage h3 { font-size: 1.35rem; margin-bottom: 6px; }
+  .stage .who { font-size: 0.86rem; color: var(--muted-light); margin-bottom: 14px; }
+  .stage .who b { color: var(--on-light); font-weight: 600; }
+  .stage__body > p { color: #46545d; margin-bottom: 16px; max-width: 620px; }
+  .prep {
+    background: var(--paper); border: 1px solid var(--line-light); border-left: 3px solid var(--green);
+    border-radius: 0 10px 10px 0; padding: 16px 20px; max-width: 620px;
+  }
+  .prep .h { font-family: 'JetBrains Mono'; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: #4e7a17; margin-bottom: 8px; }
+  .prep ul { list-style: none; }
+  .prep li { font-size: 0.92rem; color: #46545d; padding-left: 20px; position: relative; margin-bottom: 6px; }
+  .prep li:last-child { margin-bottom: 0; }
+  .prep li::before { content: '→'; position: absolute; left: 0; color: var(--green); }
+
+  /* interviewers */
+  .people { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .person { background: var(--paper); border: 1px solid var(--line-light); border-radius: 14px; padding: 24px; text-align: left; }
+  .person .av {
+    width: 48px; height: 48px; border-radius: 12px; margin-bottom: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk'; font-weight: 700; font-size: 1.1rem;
+    background: var(--slate); color: var(--green);
+  }
+  .person h4 { font-size: 1.02rem; margin-bottom: 3px; }
+  .person .role { font-size: 0.8rem; color: var(--muted-light); font-family: 'JetBrains Mono'; }
+  .person .note { font-size: 0.85rem; color: #46545d; margin-top: 12px; }
+
+  /* comp */
+  .comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .comp-card { background: var(--slate-deep); border: 1px solid var(--line-dark); border-radius: 14px; padding: 30px; }
+  .comp-card .lab { font-family: 'JetBrains Mono'; font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-dark); margin-bottom: 12px; }
+  .comp-card .big { font-family: 'Space Grotesk'; font-size: 1.9rem; font-weight: 600; color: var(--green); letter-spacing: -0.02em; }
+  .comp-card .sm { font-size: 0.92rem; color: var(--muted-dark); margin-top: 8px; }
+  .perks { list-style: none; margin-top: 8px; }
+  .perks li { padding: 11px 0; border-top: 1px solid var(--line-dark); font-size: 0.95rem; color: var(--on-dark); display: flex; gap: 12px; }
+  .perks li:first-child { border-top: 0; }
+  .perks li .c { color: var(--green); }
+
+  /* faq */
+  .faq details {
+    border-top: 1px solid var(--line-light); padding: 4px 0;
+  }
+  .faq details:last-child { border-bottom: 1px solid var(--line-light); }
+  .faq summary {
+    list-style: none; cursor: pointer; padding: 22px 44px 22px 0; position: relative;
+    font-family: 'Space Grotesk'; font-weight: 500; font-size: 1.1rem; color: var(--on-light);
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: '+'; position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+    font-family: 'JetBrains Mono'; font-size: 1.4rem; color: var(--green); transition: transform 0.25s;
+  }
+  .faq details[open] summary::after { content: '–'; }
+  .faq details p { color: #46545d; padding: 0 44px 24px 0; max-width: 720px; font-size: 0.98rem; }
+
+  /* footer cta */
+  .cta { text-align: center; padding: 96px 0; background: var(--slate-900); }
+  .cta h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin-bottom: 18px; }
+  .cta p { color: var(--muted-dark); max-width: 480px; margin: 0 auto 32px; }
+  footer { border-top: 1px solid var(--line-dark); padding: 34px 0; }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .foot .brand { font-size: 1rem; }
+  .foot p { font-size: 0.82rem; color: var(--muted-dark); }
+  .foot a { color: var(--muted-dark); font-size: 0.82rem; transition: color 0.2s; }
+  .foot a:hover { color: var(--green); }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 860px) {
+    .nav__links { display: none; }
+    .burger { display: block; }
+    .nav__links.open {
+      display: flex; position: absolute; top: 62px; left: 0; right: 0;
+      flex-direction: column; align-items: flex-start; gap: 4px;
+      background: var(--slate-deep); border-bottom: 1px solid var(--line-dark); padding: 12px 28px 20px;
+    }
+    .nav__links.open a { padding: 10px 0; width: 100%; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat:nth-child(2) { border-right: 0; }
+    .stat { border-bottom: 1px solid var(--line-dark); }
+    .stat:nth-child(3), .stat:nth-child(4) { border-bottom: 0; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .build { grid-template-columns: 1fr; }
+    .team-flex { grid-template-columns: 1fr; gap: 32px; }
+    .people { grid-template-columns: 1fr 1fr; }
+    .comp-grid { grid-template-columns: 1fr; }
+    .stage { grid-template-columns: 1fr; gap: 4px; }
+    .stage__no { display: flex; gap: 14px; align-items: baseline; margin-bottom: 6px; }
+    .stage__no .t { display: inline; margin-top: 0; }
+  }
+  @media (max-width: 520px) {
+    .people { grid-template-columns: 1fr; }
+    .hero { padding: 64px 0 56px; }
+    .sec { padding: 64px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- live ticker -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <span>NAIROBI · HYBRID</span><span><b>●</b> BACKEND ENGINEER — PLATFORM</span><span>GO / JAVA</span><span>EVENT-DRIVEN</span><span><b>10</b> AFRICAN MARKETS</span><span>REAL-TIME ODDS</span><span><b>20M+</b> MONTHLY VISITS</span><span>99.9% UPTIME TARGET</span><span>WE BUILD FOR MATCH DAY</span>
+    <span>NAIROBI · HYBRID</span><span><b>●</b> BACKEND ENGINEER — PLATFORM</span><span>GO / JAVA</span><span>EVENT-DRIVEN</span><span><b>10</b> AFRICAN MARKETS</span><span>REAL-TIME ODDS</span><span><b>20M+</b> MONTHLY VISITS</span><span>99.9% UPTIME TARGET</span><span>WE BUILD FOR MATCH DAY</span>
+  </div>
+</div>
+
+<!-- nav -->
+<nav>
+  <div class="wrap nav__inner">
+    <a href="#top" class="brand"><span class="dot"></span>betika</a>
+    <div class="nav__links" id="navLinks">
+      <a href="#role">The role</a>
+      <a href="#build">What you'll build</a>
+      <a href="#team">The team</a>
+      <a href="#process">Interview process</a>
+      <a href="#faq">FAQ</a>
+      <a href="#apply" class="nav__cta">Apply</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- hero -->
+<section class="hero" id="top">
+  <div class="wrap hero__inner">
+    <div class="live-tag">
+      <span class="l"></span>
+      <span class="eyebrow">Candidate pack · <b>Backend Engineer</b></span>
+    </div>
+    <h1>When the goal goes in, the platform <span class="g">can't blink.</span></h1>
+    <p class="hero__sub">Millions of people across ten countries place a bet in the same few seconds. Our job is to make that feel instant, every single time. This pack tells you what the role really involves, who you'll meet, and exactly what to expect from our process.</p>
+    <div class="hero__actions">
+      <a href="#process" class="btn-primary">See the interview process</a>
+      <a href="#role" class="btn-ghost">Read about the role</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">20M+</div><div class="lab">Monthly site visits</div></div>
+      <div class="stat"><div class="num">10</div><div class="lab">African markets, one platform</div></div>
+      <div class="stat"><div class="num">60+</div><div class="lab">Live betting markets</div></div>
+      <div class="stat"><div class="num">2016</div><div class="lab">Building since, from Nairobi</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- role / opportunity -->
+<section class="sec" id="role">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The opportunity</span>
+      <h2>A real engineering problem, not a job spec buzzword bingo.</h2>
+      <p>Betika is Kenya's number one betting platform and one of the biggest in Africa. Behind the app is a system that has to stay fast and correct while a live match sends load through the roof. That is the work. Here's why it's genuinely hard, and genuinely fun.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal">
+        <div class="k">01 / LOAD</div>
+        <h3>Everyone bets at once</h3>
+        <p>Traffic isn't smooth. It spikes hard around kick-off, goals and big fixtures. You'll design services that stay calm when a whole country reacts to the same 90th-minute moment.</p>
+      </div>
+      <div class="card reveal">
+        <div class="k">02 / SPEED</div>
+        <h3>Odds move in real time</h3>
+        <p>Prices shift as the game does. Settle a bet a beat too late and it's wrong. Low latency isn't a nice-to-have here, it's the product working or not.</p>
+      </div>
+      <div class="card reveal">
+        <div class="k">03 / TRUST</div>
+        <h3>Money has to be right</h3>
+        <p>Deposits, stakes, winnings, withdrawals. People trust us with real money over mobile networks across the continent. Correctness and resilience aren't optional extras.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- what you'll build -->
+<section class="sec" id="build" style="padding-top:0;">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Day to day</span>
+      <h2>What you'll actually work on.</h2>
+      <p>No vague "wear many hats" copy. Here's the shape of the real work in your first few months and beyond.</p>
+    </div>
+    <div class="build">
+      <div class="item reveal"><span class="mk">↳</span><p><b>Build and own backend services</b> in Go and Java that power the sportsbook, from odds ingestion to bet placement and settlement.</p></div>
+      <div class="item reveal"><span class="mk">↳</span><p><b>Design for event-driven scale.</b> Work with queues and streaming so services react to game events without falling over at peak.</p></div>
+      <div class="item reveal"><span class="mk">↳</span><p><b>Keep the platform highly available.</b> Contribute to SLAs, monitoring and the on-call culture that keeps us up on match day.</p></div>
+      <div class="item reveal"><span class="mk">↳</span><p><b>Work across data stores</b>, relational and NoSQL, choosing the right tool for latency, consistency and volume.</p></div>
+      <div class="item reveal"><span class="mk">↳</span><p><b>Ship with a CI/CD pipeline</b>, peer review and tests as standard. Your code reaches millions, so quality gates matter.</p></div>
+      <div class="item reveal"><span class="mk">↳</span><p><b>Improve what's already live.</b> Hunt down latency, cut tech debt and make existing services faster and cheaper to run.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- team -->
+<section class="sec" id="team">
+  <div class="wrap">
+    <div class="team-flex">
+      <div class="reveal">
+        <span class="eyebrow">The team &amp; how we work</span>
+        <h2 style="font-size:clamp(1.8rem,3.6vw,2.6rem);margin:14px 0 20px;">You'll join Platform, a small team with outsized reach.</h2>
+        <p>We're a Pan-African company headquartered in Nairobi, live across Kenya, DRC, Ethiopia, Ghana, Malawi, Mozambique, Nigeria, Tanzania, Uganda and Zambia. The engineering group is deliberately lean, so what you build gets used fast and by a lot of people.</p>
+        <p>We work in cross-functional squads alongside product owners and technical leads. Expect real ownership, hands-on mentorship, and code review as a habit rather than a hoop. We take responsible gaming seriously, and we take each other seriously too.</p>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">What we value</span>
+        <p style="margin:14px 0 4px;">Our values aren't wall art. They show up in how we hire and how we build.</p>
+        <div class="values">
+          <span class="chip on">Intentional</span>
+          <span class="chip on">Fearless</span>
+          <span class="chip on">Undugu</span>
+          <span class="chip">Deliberate</span>
+          <span class="chip">Committed</span>
+          <span class="chip">Accountable</span>
+          <span class="chip">Bold &amp; nimble</span>
+          <span class="chip">Compassionate</span>
+        </div>
+        <p style="margin-top:22px;font-size:0.9rem;">
+          <span class="mono" style="color:var(--green);">Undugu</span> is Swahili for kinship, the idea that we look out for one another. It's the one you'll feel most in your first week.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- interview process (light) -->
+<section class="sec light" id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The interview process</span>
+      <h2>Five steps. No surprises, no gotchas.</h2>
+      <p>We designed this to test how you think and build, not how well you memorise puzzles. Here's every stage, who you'll meet, roughly how long it takes, and how to prepare. From first call to offer, we aim to move in about three weeks.</p>
+    </div>
+
+    <div class="track">
+      <!-- 1 -->
+      <div class="stage reveal">
+        <div class="stage__no">01<span class="t">30 min · call</span></div>
+        <div class="stage__body">
+          <h3>Intro call</h3>
+          <p class="who">with <b>Wanjiru Kamau</b>, Talent Partner</p>
+          <p>A relaxed two-way chat. We'll walk you through the role, the team and compensation, and get to know what you're looking for. Come with questions, this is as much you interviewing us.</p>
+          <div class="prep">
+            <div class="h">How to prep</div>
+            <ul>
+              <li>Have a short version of your story ready: what you've built and what you want next.</li>
+              <li>Jot down anything you want to know about the role, comp or ways of working.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- 2 -->
+      <div class="stage reveal">
+        <div class="stage__no">02<span class="t">45 min · video</span></div>
+        <div class="stage__body">
+          <h3>Hiring manager conversation</h3>
+          <p class="who">with <b>Brian Otieno</b>, Engineering Manager, Platform</p>
+          <p>A deeper look at your experience and how you approach problems. Brian will talk you through what the team is building right now and where you'd fit. Expect real examples from your past work, not trick questions.</p>
+          <div class="prep">
+            <div class="h">How to prep</div>
+            <ul>
+              <li>Pick one or two systems you're proud of and be ready to explain the decisions and trade-offs.</li>
+              <li>Think about a time something broke in production and what you did about it.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- 3 -->
+      <div class="stage reveal">
+        <div class="stage__no">03<span class="t">90 min · technical</span></div>
+        <div class="stage__body">
+          <h3>Technical interview</h3>
+          <p class="who">with <b>Aisha Mohammed</b>, Staff Backend Engineer</p>
+          <p>Two halves: a practical coding exercise in a language you're comfortable with, then a systems design discussion rooted in problems we actually face, like handling a spike in bets when a match kicks off. We care how you reason, communicate and handle trade-offs. No whiteboard algorithm theatre.</p>
+          <div class="prep">
+            <div class="h">How to prep</div>
+            <ul>
+              <li>Be ready to talk through concurrency, queues and event-driven design in plain terms.</li>
+              <li>Practise thinking out loud. We're following your reasoning, not just the final answer.</li>
+              <li>It's fine to ask clarifying questions and to say "I'd look this up". That's how real work goes.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- 4 -->
+      <div class="stage reveal">
+        <div class="stage__no">04<span class="t">45 min · video</span></div>
+        <div class="stage__body">
+          <h3>Team &amp; values conversation</h3>
+          <p class="who">with <b>Daniel Mwangi</b>, Head of Engineering</p>
+          <p>How you collaborate, how you handle disagreement, and how you'd show up in the team. We'll talk through our values in practice, especially Undugu. Honest and human, not a personality test.</p>
+          <div class="prep">
+            <div class="h">How to prep</div>
+            <ul>
+              <li>Think of a time you disagreed with a teammate and how you worked it out.</li>
+              <li>Be yourself. We're checking fit both ways, not looking for scripted answers.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- 5 -->
+      <div class="stage reveal">
+        <div class="stage__no">05<span class="t">the good bit</span></div>
+        <div class="stage__body">
+          <h3>Decision &amp; offer</h3>
+          <p class="who">with <b>Wanjiru</b>, back where you started</p>
+          <p>We make a decision quickly and give you clear feedback either way. If it's a yes, Wanjiru walks you through the offer, answers anything outstanding and helps you plan a start date. No radio silence, no ghosting.</p>
+          <div class="prep">
+            <div class="h">Our promise</div>
+            <ul>
+              <li>You'll hear back after every stage, whatever the outcome.</li>
+              <li>Ask us anything at any point. Wanjiru is your line the whole way through.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- interviewers -->
+<section class="sec light" id="people" style="padding-top:0;">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Meet the panel</span>
+      <h2>The people you'll actually talk to.</h2>
+      <p>No mystery names in your calendar. Here's who's on the other side of each conversation.</p>
+    </div>
+    <div class="people">
+      <div class="person reveal">
+        <div class="av">WK</div>
+        <h4>Wanjiru Kamau</h4>
+        <div class="role">Talent Partner</div>
+        <p class="note">Your guide from first hello to offer. Straight-talking, quick to reply.</p>
+      </div>
+      <div class="person reveal">
+        <div class="av">BO</div>
+        <h4>Brian Otieno</h4>
+        <div class="role">Eng Manager, Platform</div>
+        <p class="note">Runs the team you'd join. Ten years building high-traffic systems.</p>
+      </div>
+      <div class="person reveal">
+        <div class="av">AM</div>
+        <h4>Aisha Mohammed</h4>
+        <div class="role">Staff Backend Engineer</div>
+        <p class="note">Leads on the sportsbook core. Will happily nerd out on Go.</p>
+      </div>
+      <div class="person reveal">
+        <div class="av">DM</div>
+        <h4>Daniel Mwangi</h4>
+        <div class="role">Head of Engineering</div>
+        <p class="note">Cares as much about how we work as what we ship.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- comp & logistics -->
+<section class="sec" id="comp">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Comp &amp; logistics</span>
+      <h2>The practical stuff, upfront.</h2>
+      <p>We'd rather you knew this now than found out three interviews deep.</p>
+    </div>
+    <div class="comp-grid" style="margin-bottom:20px;">
+      <div class="comp-card reveal">
+        <div class="lab">Salary range</div>
+        <div class="big">KES 350k – 550k <span style="font-size:1rem;color:var(--muted-dark);font-weight:400;">/ month</span></div>
+        <div class="sm">Gross, dependent on experience. We share the exact band on the intro call and don't play games with it.</div>
+      </div>
+      <div class="comp-card reveal">
+        <div class="lab">Where &amp; when</div>
+        <div class="big">Nairobi · Hybrid</div>
+        <div class="sm">Based at our Nairobi HQ, with a hybrid rhythm of office and home. Core hours overlap for the whole team.</div>
+      </div>
+    </div>
+    <div class="comp-card reveal">
+      <div class="lab">What comes with it</div>
+      <ul class="perks">
+        <li><span class="c">✓</span> Comprehensive medical insurance for you and your family</li>
+        <li><span class="c">✓</span> Real ownership from day one, with hands-on mentorship to grow fast</li>
+        <li><span class="c">✓</span> A learning budget and time to sharpen your craft</li>
+        <li><span class="c">✓</span> The reach of a platform used by millions across ten countries</li>
+        <li><span class="c">✓</span> A team that lives Undugu, we genuinely look out for each other</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- faq -->
+<section class="sec light" id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>The questions everyone asks.</h2>
+      <p>Answered before you have to email and wait.</p>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary>Do I need betting or iGaming experience?</summary>
+        <p>No. We'll teach you the domain. What we care about is strong backend engineering: building services that stay fast and correct under real load. If you've handled high-traffic, real-time systems anywhere, that translates well here.</p>
+      </details>
+      <details>
+        <summary>Which languages will I be tested in?</summary>
+        <p>Our stack leans on Go and Java, but the coding exercise is in whichever language you're most comfortable with. We're assessing how you reason and build, not whether you've memorised our exact toolset.</p>
+      </details>
+      <details>
+        <summary>Is there a take-home task?</summary>
+        <p>No multi-day take-home eating your weekend. The technical stage is a live session with a practical coding exercise and a design discussion. If you'd prefer to talk through a project you've already built, tell Wanjiru and we'll work with you.</p>
+      </details>
+      <details>
+        <summary>How long does the whole process take?</summary>
+        <p>Around three weeks from intro call to offer, depending on your availability. We move quickly and we won't leave you guessing between stages.</p>
+      </details>
+      <details>
+        <summary>Can I do the interviews remotely?</summary>
+        <p>Yes. Stages two to four are over video, and the intro call is a phone or video chat. The role itself is Nairobi-based hybrid, so let's talk early about your location and what works.</p>
+      </details>
+      <details>
+        <summary>What if I need adjustments for the interview?</summary>
+        <p>Just tell us. Whatever helps you do your best work, whether that's timing, format or anything else, we'll sort it. Message Wanjiru and it stays between you and us.</p>
+      </details>
+      <details>
+        <summary>Will I get feedback if it's a no?</summary>
+        <p>Yes, after every stage. We know how much effort goes into interviewing, and ghosting isn't our style. You'll always hear back with something useful.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- cta -->
+<section class="cta" id="apply">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Ready when you are</span>
+      <h2>Come build for match day.</h2>
+      <p>If keeping a platform fast and correct while a whole continent reacts to the same moment sounds like your kind of problem, we'd love to talk.</p>
+      <a href="mailto:careers@betika.com?subject=Backend%20Engineer%20application" class="btn-primary">Apply for Backend Engineer</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#top" class="brand"><span class="dot"></span>betika</a>
+    <p>Backend Engineer · Platform · Nairobi</p>
+    <div style="display:flex;gap:20px;">
+      <a href="#process">Interview process</a>
+      <a href="mailto:careers@betika.com">careers@betika.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile menu
+  const burger = document.getElementById('burger');
+  const links = document.getElementById('navLinks');
+  burger.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // active nav on scroll
+  const navA = [...document.querySelectorAll('.nav__links a:not(.nav__cta)')];
+  const secs = navA.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = '#' + e.target.id;
+        navA.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  secs.forEach(s => spy.observe(s));
+</script>
+</body>
+</html>
